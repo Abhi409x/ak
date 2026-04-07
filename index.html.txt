@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat for Riya ❤️</title><style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#0b141a;
+}
+
+/* header */
+.header{
+  background:#202c33;
+  color:white;
+  padding:10px;
+  font-weight:bold;
+}
+
+/* chat */
+.chat{
+  padding:10px;
+  height:85vh;
+  overflow-y:auto;
+}
+
+/* bubble */
+.msg{
+  background:#202c33;
+  color:white;
+  padding:8px 12px;
+  border-radius:10px;
+  margin:8px 0;
+  max-width:75%;
+}
+
+/* typing */
+.typing{
+  font-size:12px;
+  color:#aaa;
+}
+
+/* audio */
+.audio{
+  background:#005c4b;
+  padding:10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* image */
+img{
+  width:150px;
+  border-radius:10px;
+}
+
+/* final overlay */
+#final{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+/* birthday */
+#bday{
+  font-size:35px;
+  background:linear-gradient(45deg,pink,yellow,cyan);
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px pink;}
+  to{text-shadow:0 0 30px cyan;}
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  color:pink;
+  animation:float 4s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-100vh);}
+}
+</style></head><body><audio id="music" src="music.mp3"></audio>
+
+<div class="header">Someone Special 💬</div><div class="chat" id="chat"></div><div id="final">
+<h1 id="bday">🎂 Happy Birthday Riya ❤️</h1>
+<p>You are truly special 💖</p>
+<img src="riya.jpg" style="width:200px;border-radius:15px;margin-top:10px;">
+</div><script>
+
+let chat=document.getElementById("chat");
+
+// add message
+function addMsg(text){
+  let div=document.createElement("div");
+  div.className="msg";
+  div.innerText=text;
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+}
+
+// typing
+function typing(cb){
+  let t=document.createElement("div");
+  t.className="typing";
+  t.innerText="typing...";
+  chat.appendChild(t);
+  chat.scrollTop=chat.scrollHeight;
+
+  setTimeout(()=>{
+    t.remove();
+    cb();
+  },1500);
+}
+
+// sequence
+setTimeout(()=>{
+  typing(()=>addMsg("Hey Riya…"));
+},1000);
+
+setTimeout(()=>{
+  typing(()=>addMsg("I wanted to tell you something…"));
+},3000);
+
+setTimeout(()=>{
+  typing(()=>addMsg("Today is not a normal day…"));
+},5500);
+
+setTimeout(()=>{
+  typing(()=>addMsg("There is someone who really cares about you…"));
+},8000);
+
+// audio message
+setTimeout(()=>{
+  let audio=document.createElement("div");
+  audio.className="msg audio";
+  audio.innerText="🎧 Tap to listen";
+
+  audio.onclick=()=>{
+    document.getElementById("music").play();
+  };
+
+  chat.appendChild(audio);
+},10500);
+
+// photo
+setTimeout(()=>{
+  let img=document.createElement("img");
+  img.src="riya.jpg";
+  let div=document.createElement("div");
+  div.className="msg";
+  div.appendChild(img);
+  chat.appendChild(div);
+},13000);
+
+// final
+setTimeout(()=>{
+  document.getElementById("final").style.display="flex";
+  createHearts();
+},16000);
+
+// hearts
+function createHearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },300);
+}
+
+</script></body>
+</html>
